@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: jwt-nimbus-demo
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=jwt_demo;encrypt=true;trustServerCertificate=true;integratedSecurity=true}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    issuer: https://jwt-nimbus-demo
+    secret-base64: ${JWT_SECRET_BASE64:}
+    access-token-minutes: 15
+    refresh-token-days: 7
